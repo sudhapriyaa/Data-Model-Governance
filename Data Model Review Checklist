@@ -1,0 +1,37 @@
+Comprehensive checklist categorized by the "Four Pillars" of model quality.
+## 1. Business Alignment & Logic
+
+*Does this model actually solve the business problem?*
+
+* [ ] **Requirement Mapping:** Can every entity and attribute be traced back to a specific business requirement?
+* [ ] **Naming Conventions:** Are names intuitive to business users? (e.g., `Customer_Account_Status` instead of `CUST_ST_01`).
+* [ ] **Definitions:** Does every entity and attribute have a clear, non-circular definition in the metadata?
+* [ ] **Uniqueness:** Are the Primary Keys (PKs) truly unique? Does the business logic support the chosen grain of the table?
+
+## 2. Structural Integrity & Standards
+
+*Is the model built correctly according to industry rules?*
+
+* [ ] **Normalization:** Is the model in the appropriate Normal Form? (Typically  NF for transactional systems; Star Schema for analytics).
+* [ ] **Referential Integrity:** Are all Foreign Key (FK) relationships defined? Are there any "orphan" tables with no relationships?
+* [ ] **Data Types:** Are data types consistent across the enterprise? (e.g., is `User_ID` a `GUID` in Table A but an `INT` in Table B?).
+* [ ] **Nullability:** Are `NOT NULL` constraints applied where mandatory data is expected?
+* [ ] **Standard Audit Columns:** Does the model include standard metadata columns (e.g., `Created_Timestamp`, `Updated_By`, `Source_System_ID`)?
+
+## 3. Performance & Scalability
+
+*Will this model break when the data volume doubles?*
+
+* [ ] **Indexing Strategy:** Are the most frequently filtered or joined columns indexed?
+* [ ] **Partitioning:** For large datasets, is there a clear partitioning key (e.g., `Transaction_Date`)?
+* [ ] **Redundancy:** If data is denormalized for performance, is there a clear plan to maintain data consistency?
+* [ ] **Growth Projections:** Does the Primary Key data type allow for future growth? (e.g., using `BIGINT` instead of `INT` for high-volume logs).
+
+## 4. Security & Governance
+
+*Is the data protected and compliant?*
+
+* [ ] **PII/Sensitive Data Tagging:** Are columns containing PII (Personally Identifiable Information) flagged for masking or encryption?
+* [ ] **Data Lineage:** Is the "Source to Target" mapping documented? Do we know where this data originates?
+* [ ] **Retention Logic:** Does the model support data archiving or purging requirements (e.g., an `Is_Deleted` flag or `Expiry_Date`)?
+
